@@ -1,5 +1,17 @@
+function resolveExecutionUrl() {
+  const raw = import.meta.env.DEV
+    ? import.meta.env.VITE_BACKENDURL || import.meta.env.VITE_API_URL
+    : import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKENDURL;
+
+  const base = (raw || "http://localhost:1729/run").trim().replace(/\/+$/, "");
+  if (base.endsWith("/run") || base.endsWith("/api/v1/executions")) {
+    return base;
+  }
+  return `${base}/run`;
+}
+
 export async function runCodeApi(code, language, input = "") {
-  const url = import.meta.env.VITE_BACKENDURL || "http://localhost:1729/run";
+  const url = resolveExecutionUrl();
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 30000);
 
