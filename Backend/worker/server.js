@@ -1,6 +1,7 @@
 const http = require("http");
 const { createWorkerApp } = require("./app");
 const { cleanupAllContainers } = require("../src/sandbox/docker.manager");
+const { closeRedisClient } = require("../src/utils/redis.client");
 const logger = require("../src/utils/logger");
 
 function startWorkerServer(overrides = {}) {
@@ -29,6 +30,7 @@ function startWorkerServer(overrides = {}) {
     workerExecutionService.cancelAll();
     await cleanupAllContainers();
     await workerExecutionService.cleanupAllWorkspaces();
+    await closeRedisClient();
     server.close((err) => {
       if (err) {
         logger.error("Error during worker shutdown", { error: err });

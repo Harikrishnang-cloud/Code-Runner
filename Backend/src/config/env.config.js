@@ -43,6 +43,7 @@ const env = {
   workerReplayWindowMs: parsePositiveInt(process.env.WORKER_REPLAY_WINDOW_MS, 30000),
   rateLimitWindowMs: parsePositiveInt(process.env.RATE_LIMIT_WINDOW_MS, 60 * 1000),
   rateLimitMaxRequests: parsePositiveInt(process.env.RATE_LIMIT_MAX_REQUESTS, 60),
+  redisUrl: (process.env.REDIS_URL || "").trim(),
   logLevel: (process.env.LOG_LEVEL || (isProduction ? "info" : "debug")).toLowerCase()
 };
 

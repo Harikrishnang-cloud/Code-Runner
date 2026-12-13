@@ -1,13 +1,14 @@
 const env = require("../../src/config/env.config");
 const { verifySignature } = require("../../src/utils/hmac");
 const { AppError } = require("../../src/utils/error-handler");
+const { getRedisClient } = require("../../src/utils/redis.client");
 const logger = require("../../src/utils/logger");
 
 /**
- * Creates HMAC-SHA256 authentication middleware with timestamp & nonce replay protection.
- * NOTE: Nonce deduplication here is process-local (in-memory Map). If deploying multiple
- * worker instances behind a load balancer, replace this store with a shared atomic store
- * (e.g., Redis `SET nonce 1 PX <replayWindowMs> NX`) for distributed replay protection.
+ * HMAC-SHA256 authentication middleware with timestamp & nonce replay protection.
+ * Uses atomic Redis `SET key 1 PX <replayWindowMs> NX` when REDIS_URL is configured
+ * for distributed multi-worker replay protection, falling back to an in-memory Map
+ * in single-instance mode.
  */
 function createHmacAuthMiddleware({ getSecret, replayWindowMs = 30000 } = {}) {
   const seenNonces = new Map();
@@ -25,7 +26,25 @@ function createHmacAuthMiddleware({ getSecret, replayWindowMs = 30000 } = {}) {
     cleanupTimer.unref();
   }
 
-  return function hmacAuthMiddleware(req, _res, next) {
+  async function claimNonce(nonce, now) {
+    const redis = getRedisClient();
+    if (redis) {
+      try {
+        const result = await redis.set(`coderunner:nonce:${nonce}`, "1", "PX", replayWindowMs, "NX");
+        return result === "OK";
+      } catch (err) {
+        logger.warn("Redis nonce store fallback to memory", { error: err });
+      }
+    }
+
+    if (seenNonces.has(nonce)) {
+      return false;
+    }
+    seenNonces.set(nonce, now + replayWindowMs);
+    return true;
+  }
+
+  return async function hmacAuthMiddleware(req, _res, next) {
     const secret = typeof getSecret === "function" ? getSecret() : "";
     if (!secret || (env.isProduction && secret.length < 32)) {
       return next(
@@ -84,16 +103,6 @@ function createHmacAuthMiddleware({ getSecret, replayWindowMs = 30000 } = {}) {
       );
     }
 
-    if (seenNonces.has(nonce)) {
-      logger.warn("Worker auth rejected: replayed nonce", { requestId: req.requestId });
-      return next(
-        new AppError("Replayed worker request nonce.", {
-          statusCode: 401,
-          errorCategory: "UNAUTHORIZED"
-        })
-      );
-    }
-
     const rawBody = typeof req.rawBody === "string" ? req.rawBody : JSON.stringify(req.body || {});
     const isValid = verifySignature({
       secret,
@@ -113,7 +122,17 @@ function createHmacAuthMiddleware({ getSecret, replayWindowMs = 30000 } = {}) {
       );
     }
 
-    seenNonces.set(nonce, now + replayWindowMs);
+    const claimed = await claimNonce(nonce, now);
+    if (!claimed) {
+      logger.warn("Worker auth rejected: replayed nonce", { requestId: req.requestId });
+      return next(
+        new AppError("Replayed worker request nonce.", {
+          statusCode: 401,
+          errorCategory: "UNAUTHORIZED"
+        })
+      );
+    }
+
     return next();
   };
 }

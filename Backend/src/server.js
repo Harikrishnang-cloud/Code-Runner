@@ -3,6 +3,7 @@ const env = require("./config/env.config");
 const { createApp } = require("./app");
 const executionService = require("./services/execution.service");
 const { cleanupAllContainers } = require("./sandbox/docker.manager");
+const { closeRedisClient } = require("./utils/redis.client");
 const logger = require("./utils/logger");
 
 function startServer() {
@@ -41,6 +42,7 @@ function startServer() {
     executionService.cancelAll();
     await cleanupAllContainers();
     await executionService.cleanupAllWorkspaces();
+    await closeRedisClient();
     server.close((err) => {
       if (err) {
         logger.error("Error during server shutdown", { error: err });

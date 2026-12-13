@@ -4,12 +4,18 @@ import { runCodeApi } from "../services/CodeRunnerApi";
 export function useCodeRunner() {
   const [code, setCode] = useState(`console.log("Hello World")`);
   const [output, setOutput] = useState("");
+  const [errorLine, setErrorLine] = useState(null);
   const [isRunning, setIsRunning] = useState(false);
+
+  const clearErrorLine = useCallback(() => {
+    setErrorLine(null);
+  }, []);
 
   const runCode = useCallback(
     async (language, input = "") => {
       setIsRunning(true);
       setOutput("");
+      setErrorLine(null);
       try {
         const data = await runCodeApi(code, language, input);
         if (data.output) {
@@ -18,6 +24,7 @@ export function useCodeRunner() {
         }
         if (data.error) {
           setOutput(data.error);
+          setErrorLine(typeof data.line === "number" ? data.line : null);
           return false;
         }
         setOutput("No output");
@@ -36,6 +43,8 @@ export function useCodeRunner() {
     code,
     setCode,
     output,
+    errorLine,
+    clearErrorLine,
     isRunning,
     runCode
   };

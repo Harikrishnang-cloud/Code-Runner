@@ -28,8 +28,8 @@ function LanguageSelector({ language, onChange ,theme,...props}) {
       <option value="php">PHP</option>
       <option value="go">Go-lang(Work in progress...)</option>
       <option value="c">C</option>
-      <option value="ruby">Ruby (Work in progress...)</option>
-      <option value="cpp">C++ (Work in progress...)</option>
+      <option value="ruby" disabled>Ruby (Coming Soon)</option>
+      <option value="cpp">C++</option>
       <option value="r"disabled>R(Coming Soon)</option>
       <option value="C#" disabled>C Sharp (Coming Soon)</option>
       <option value="Java" disabled>Java (Coming Soon)</option>

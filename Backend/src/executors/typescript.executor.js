@@ -20,7 +20,7 @@ class TypeScriptExecutor extends BaseExecutor {
 
   getDockerSpec(fileName) {
     return {
-      commandArgs: ["ts-node", "--transpile-only", `/app/${fileName}`]
+      commandArgs: ["ts-node", "--transpile-only", "-O", '{"module":"CommonJS"}', `/app/${fileName}`]
     };
   }
 }
