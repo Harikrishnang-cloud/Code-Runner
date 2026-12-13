@@ -13,12 +13,12 @@ import 'react-tooltip/dist/react-tooltip.css';
 
 
 function EditorPage() {
-  const { code, setCode, output, runCode} = useCodeRunner();
+  const { code, setCode, output, isRunning, runCode } = useCodeRunner();
   const [language, setLanguage] = useState("javascript");
   const [timeUp, setTimeUp] = useState(false);          
   const [taskCompleted, setTaskCompleted] = useState(false);
   const [autoSuggest,setautoSuggest] = useState(true)
-  const [theme,setTheme] = useState("dark")
+  const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "dark");
   const [qtn,setQtn] = useState(false)
   const Default_Languages = { 
     javascript : `console.log("Hello World")`,
@@ -32,16 +32,15 @@ function EditorPage() {
     printf("Hello C World \\n");
     return 0;
     }`,
+    cpp:`#include <iostream>
+    int main(){
+    std::cout << "Hello C++ World" << std::endl;
+    return 0;
+    }`,
+    dart:`print("Hello Dart World");`,
     ruby: `puts "Hello World"`,
     go:`fmt.Println("Hello Go World")`,
   }
-  useEffect(()=>{
-    const savedTheme = localStorage.getItem("theme")
-    if(savedTheme){
-      setTheme(savedTheme)
-    }
-  },[])
-
   useEffect(()=>{
     localStorage.setItem("theme",theme)
   },[theme])
@@ -60,7 +59,7 @@ function EditorPage() {
   useEffect(()=>{
     const ShortCutKey = async(e)=>{
       if((e.ctrlKey || e.metaKey) && e.key === "Enter"){
-        if(!timeUp){
+        if(!timeUp && !isRunning){
           let success = await runCode(language)
           setTaskCompleted(success)
         }
@@ -70,7 +69,7 @@ function EditorPage() {
     return ()=>{
       document.removeEventListener("keydown",ShortCutKey)
     }
-  },[timeUp,language,runCode])
+  },[timeUp,isRunning,language,runCode])
 
   return (
     <div style={{ padding: 20, minHeight:"100vh",background:theme==="dark"?"#121212":"#f5f5f5", color:theme==="dark" ? "#ffffff":"#000000",overflow:"hidden"}}>
@@ -170,6 +169,7 @@ function EditorPage() {
         </div>
 
         <RunButton data-tooltip-id="runTip"data-tooltip-content="Shortcut : Ctrl+Enter"data-tooltip-place="top"
+        isRunning={isRunning}
         onRun={async () => {
           const success = await runCode(language);
           if (!timeUp) setTaskCompleted(success);

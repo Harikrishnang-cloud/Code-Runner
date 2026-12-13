@@ -1,0 +1,27 @@
+services:
+  code-runner-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["npm", "run", "worker:start"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1730:1730"
+    environment:
+      NODE_ENV: production
+      WORKER_HOST: 0.0.0.0
+      WORKER_PORT: 1730
+      WORKER_EXECUTION_MODE: docker
+      WORKER_SECRET: ${WORKER_SECRET}
+      WORKER_REPLAY_WINDOW_MS: 30000
+      WORKER_MAX_CONCURRENT_EXECUTIONS: 5
+      WORKER_MAX_QUEUE_SIZE: 20
+      WORKER_QUEUE_TIMEOUT_MS: 10000
+      DOCKER_RUNTIME: ${DOCKER_RUNTIME:-}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:1730/internal/v1/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

@@ -1,24 +1,26 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "\"This is backend for the app code-runner. Espeacially focus on small MERN stack application. initially its very small project.\"",
+  "description": "Modular Code Runner backend service",
   "license": "ISC",
   "author": "HARIKRISHNAN G",
   "type": "commonjs",
-  "main": "Server.js",
+  "main": "src/server.js",
   "scripts": {
-    "test": "npm server.js",
-    "start": "node server.js"
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "worker:start": "node worker/server.js",
+    "worker:dev": "nodemon worker/server.js",
+    "verify:prod": "node scripts/verify-prod-config.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
     "express": "^5.2.1",
-    "mongoose": "^9.0.2",
-    "nodemon": "^3.1.11",
-    "php": "^1.1.0",
-    "python": "^0.0.4",
-    "ruby": "^0.6.1",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
   }
 }

@@ -1,0 +1,7 @@
+FROM node:20.18.1-alpine
+
+RUN npm install -g typescript@5.9.3 ts-node@10.9.2 \
+  && npm cache clean --force
+
+USER 65534:65534
+WORKDIR /app

@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: code-runner-api
+    runtime: node
+    plan: starter
+    rootDir: Backend
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: EXECUTION_MODE
+        value: worker
+      - key: CORS_ORIGINS
+        sync: false
+      - key: WORKER_URL
+        sync: false
+      - key: WORKER_SECRET
+        sync: false
+      - key: WORKER_TIMEOUT_MS
+        value: "20000"
+      - key: MAX_CONCURRENT_EXECUTIONS
+        value: "5"
+      - key: MAX_QUEUE_SIZE
+        value: "20"
+      - key: QUEUE_TIMEOUT_MS
+        value: "10000"

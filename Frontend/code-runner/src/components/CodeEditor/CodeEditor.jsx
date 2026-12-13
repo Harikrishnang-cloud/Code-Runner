@@ -1,7 +1,7 @@
 import Editor from "@monaco-editor/react";
 
 
-function CodeEditor({ code, setCode,language="javascript",autoSuggest={autoSuggest}, theme={theme} }) {
+function CodeEditor({ code, setCode, language = "javascript", autoSuggest = true, theme = "dark" }) {
   return (
     <Editor
       key={language}
