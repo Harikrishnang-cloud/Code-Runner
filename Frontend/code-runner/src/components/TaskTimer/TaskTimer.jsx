@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-function TaskTimer({ onTimeUp ,theme,...props}) {
+function TaskTimer({ onTimeUp, theme, ...props }) {
   const [minutes, setMinutes] = useState(10);
   const [timeLeft, setTimeLeft] = useState(10 * 60);
   const [isRunning, setIsRunning] = useState(false);
@@ -78,8 +78,10 @@ function TaskTimer({ onTimeUp ,theme,...props}) {
         value={minutes}
         {...props}
         onChange={(e) => changeMinutes(Number(e.target.value))}
-        style={{background: theme === "dark" ? "#1e1e1e" : "#ffffff",color: theme === "dark" ? "#ffffff" : "#000000",
-        border: theme === "dark" ? "1px solid #555" : "1px solid #ccc",padding: "4px 8px",borderRadius: "4px",cursor: "pointer"}}>
+        style={{
+          background: theme === "dark" ? "#1e1e1e" : "#ffffff", color: theme === "dark" ? "#ffffff" : "#000000",
+          border: theme === "dark" ? "1px solid #555" : "1px solid #ccc", padding: "4px 8px", borderRadius: "4px", cursor: "pointer"
+        }}>
         <option value={1}>1 min</option>
         <option value={5}>5 min</option>
         <option value={10}>10 min</option>
@@ -92,8 +94,9 @@ function TaskTimer({ onTimeUp ,theme,...props}) {
 
       <button
         onClick={isRunning ? pauseTimer : startTimer}
-        style={{padding: "6px 12px",borderRadius: "6px",cursor: "pointer",border: theme === "dark" ? "1px solid #555" : "1px solid #ccc",
-          background: theme === "dark" ? "#1e1e1e" : "#ffffff",color: theme === "dark" ? "#ffffff" : "#000000",
+        style={{
+          padding: "6px 12px", borderRadius: "6px", cursor: "pointer", border: theme === "dark" ? "1px solid #555" : "1px solid #ccc",
+          background: theme === "dark" ? "#1e1e1e" : "#ffffff", color: theme === "dark" ? "#ffffff" : "#000000",
         }}>
         {isRunning ? "Pause" : "Start"}
       </button>
