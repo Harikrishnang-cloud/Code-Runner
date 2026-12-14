@@ -100,6 +100,7 @@ function QuestionsLibrary() {
             >
               <input
                 type="checkbox"
+                aria-label={`Mark "${q}" as completed`}
                 checked={isDone}
                 onChange={() => toggleComplete(level, i)}
                 onClick={(e) => e.stopPropagation()}

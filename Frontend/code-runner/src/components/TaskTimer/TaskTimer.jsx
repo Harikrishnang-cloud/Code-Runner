@@ -75,6 +75,7 @@ function TaskTimer({ onTimeUp, theme, ...props }) {
       </div>
 
       <select
+        aria-label="Select countdown duration"
         value={minutes}
         {...props}
         onChange={(e) => changeMinutes(Number(e.target.value))}

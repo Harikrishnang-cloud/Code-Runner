@@ -4,6 +4,7 @@ import RunButton from "../components/RunButton/RunButton";
 import OutputPanel from "../components/OutputPanel/outputPanel";
 import LanguageSelector from "../components/LanguageSelector/languageList";
 import TaskTimer from "../components/TaskTimer/TaskTimer";
+import Footer from "../components/Footer/Footer";
 import { useCodeRunner } from "../hooks/useCodeRunner";
 import { toast } from "react-toastify";
 import { Tooltip } from 'react-tooltip';
@@ -84,9 +85,12 @@ function EditorPage() {
         }}>
         {/* logo */}
         <div>
-          <h1 style={{ margin: 0, fontSize: "22px" }}>🧑‍💻 Code Runner</h1>
+          <span style={{ fontWeight: "bold", fontSize: "20px", display: "block" }}>🧑‍💻 Code Runner</span>
           <p style={{ margin: 0, fontSize: "12px" }}>
-            ❤️From a single idea to a running world of code📈
+            ❤️From a single idea to a running world of code📈 ·{" "}
+            <a href="#faq" style={{ color: "inherit", textDecoration: "underline" }}>
+              FAQ
+            </a>
           </p>
         </div>
 
@@ -153,7 +157,10 @@ function EditorPage() {
         </div>
       </header>
 
-      <main>
+      <main id="editor">
+        <h1 style={{ margin: "0 0 8px", fontSize: "16px", fontWeight: 600, opacity: 0.9 }}>
+          Free Online Compiler to Write and Run Code
+        </h1>
         <Suspense fallback={<div className="editor-container" style={{ display: "grid", placeItems: "center", border: "1px solid #333" }}>Loading editor...</div>}>
           <CodeEditor code={code}
             setCode={(value) => {
@@ -193,14 +200,7 @@ function EditorPage() {
       </Suspense>
       </main>
 
-      <footer style={{
-        marginTop: "12px", textAlign: "right", fontSize: "12px",
-        opacity: 0.6, color: theme === "dark" ? "#ffffff" : "#2886c9ff"
-      }}>
-        <a href="https://www.linkedin.com/in/harikrishnan-g-1315721b7/" style={{ color: "inherit", textDecoration: "none" }}>
-          ~ Developed By HARIKRISHNAN_G
-        </a>
-      </footer>
+      <Footer theme={theme} />
     </div>
   );
 }

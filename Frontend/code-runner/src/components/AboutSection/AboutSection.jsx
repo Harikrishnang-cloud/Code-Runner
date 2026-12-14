@@ -1,11 +1,11 @@
 const FAQS = [
   {
     q: "What is an online compiler?",
-    a: "An online compiler is a web-based tool that lets you write source code in a browser editor and compile or execute it on a remote server without installing local compilers, SDKs, or language runtimes."
+    a: "An online compiler is a web-based tool that lets you write source code in an online code editor and compile or execute it on a remote server without installing local compilers, SDKs, or language runtimes."
   },
   {
     q: "How can I run code online with Code Runner?",
-    a: "Select your programming language in Code Runner, write or paste your code into the Monaco Editor, and click Run or press Ctrl+Enter (Cmd+Enter on macOS) to execute it and view stdout or error details immediately."
+    a: "Select your programming language in Code Runner, write or paste your code into the Monaco Editor, and click Run or press Ctrl+Enter (Cmd+Enter on macOS) to run code online and view stdout or error details immediately."
   },
   {
     q: "Which programming languages does Code Runner support?",
@@ -13,15 +13,15 @@ const FAQS = [
   },
   {
     q: "Where can I practise coding for technical interviews?",
-    a: "You can practise directly in Code Runner using the built-in Practice Problem Library (categorized into Easy, Medium, and Hard problems) alongside the countdown Task Timer to simulate timed coding assessments."
+    a: "You can do coding interview practice directly in Code Runner using the built-in Practice Problem Library (categorized into Easy, Medium, and Hard problems) alongside the countdown Task Timer to simulate timed coding assessments."
   },
   {
     q: "How can college students practise programming without installing a compiler?",
-    a: "B.Tech, BCA, and MCA students can open Code Runner in any modern web browser, choose a language such as C, C++, Python, or JavaScript, and test college assignments or algorithm solutions without local setup."
+    a: "B.Tech, BCA, and MCA students can open this free online compiler in any modern web browser, choose a language such as C, C++, Python, or JavaScript, and test college assignments or algorithm solutions without local setup."
   },
   {
     q: "What is an online coding environment?",
-    a: "An online coding environment combines a browser code editor (such as Monaco Editor with syntax highlighting and autocomplete) with backend execution and an output console so developers can write, run, and debug programs in one place."
+    a: "An online coding environment combines an online code editor (such as Monaco Editor with syntax highlighting and autocomplete) with backend execution and an output console so developers can write, run, and debug programs in one place."
   }
 ];
 
@@ -30,6 +30,7 @@ function AboutSection({ theme }) {
   const cardBg = isDark ? "#1a1a1a" : "#ffffff";
   const border = isDark ? "1px solid #2e2e2e" : "1px solid #dddddd";
   const muted = isDark ? "#b5b5b5" : "#4b5563";
+  const linkColor = isDark ? "#60a5fa" : "#1d4ed8";
 
   return (
     <section
@@ -43,13 +44,20 @@ function AboutSection({ theme }) {
         lineHeight: 1.6
       }}
     >
-      <h2 style={{ marginTop: 0, fontSize: "20px" }}>
-        About Code Runner — Online Compiler &amp; Coding Practice Platform
-      </h2>
-      <p style={{ color: muted, marginTop: "6px" }}>
-        <strong>Code Runner</strong> (<code>https://coderunner.online</code>) is an online code execution
-        platform built for <strong>B.Tech, BCA, and MCA students</strong>, technical interview candidates,
-        and developers who need to write, test, and run code directly in the browser without local compiler setup.
+      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "8px" }}>
+        <h2 style={{ margin: 0, fontSize: "20px" }}>
+          About Code Runner : Free Online Compiler &amp; Online Code Editor
+        </h2>
+        <a href="#editor" style={{ color: linkColor, fontSize: "13px", fontWeight: 600, textDecoration: "none" }}>
+          Jump to Online Code Editor ↑
+        </a>
+      </div>
+
+      <p style={{ color: muted, marginTop: "8px" }}>
+        <strong>Code Runner</strong> (<code>https://coderunner.online</code>) is a free online compiler and
+        online code editor built for <strong>B.Tech, BCA, and MCA students</strong>,{" "}
+        <strong>coding interview practice</strong>, and developers who want to run code online without
+        installing local compilers.
       </p>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "16px", marginTop: "16px" }}>
@@ -60,7 +68,7 @@ function AboutSection({ theme }) {
           </p>
         </div>
         <div>
-          <h3 style={{ fontSize: "16px", marginBottom: "6px" }}>Built-In Interview &amp; Practice Tools</h3>
+          <h3 style={{ fontSize: "16px", marginBottom: "6px" }}>Coding Interview Practice &amp; Learning Tools</h3>
           <p style={{ color: muted, margin: 0, fontSize: "14px" }}>
             Monaco Editor with syntax highlighting and toggleable suggestions, a Practice Problem Library
             (Easy, Medium, Hard), and a countdown Task Timer for timed coding assessments.
@@ -68,7 +76,7 @@ function AboutSection({ theme }) {
         </div>
       </div>
 
-      <h2 style={{ marginTop: "24px", marginBottom: "12px", fontSize: "19px" }}>
+      <h2 id="faq" style={{ marginTop: "24px", marginBottom: "12px", fontSize: "19px" }}>
         Frequently Asked Questions
       </h2>
       <div style={{ display: "grid", gap: "12px" }}>

@@ -10,6 +10,7 @@ function LanguageSelector({ language, onChange, theme, ...props }) {
   }
   return (
     <select
+      aria-label="Select programming language"
       value={language}
       onChange={handleChange}
 
