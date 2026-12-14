@@ -1,14 +1,25 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
   background: #1e1e1e;
   color: white;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.editor-container {
+  height: 50vh;
+  min-height: 280px;
+  width: 100%;
 }
 
 /* Responsive Layout Settings */
 
-@media(max-width:768px) {
+@media (max-width: 768px) {
   h2 {
     font-size: 18px;
   }
@@ -20,13 +31,14 @@ body {
   }
 }
 
-@media(max-width:480px) {
+@media (max-width: 480px) {
   h2 {
     font-size: 16px;
   }
 
-  .editor-continer {
-    height: 50vh;
+  .editor-container {
+    height: 44vh;
+    min-height: 240px;
   }
 }
 

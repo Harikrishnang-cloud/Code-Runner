@@ -69,7 +69,7 @@ function TaskTimer({ onTimeUp, theme, ...props }) {
   }
 
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px" }}>
       <div style={{ fontWeight: "bold" }}>
         ⏱️ {formatTime(timeLeft)}
       </div>

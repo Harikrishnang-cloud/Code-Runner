@@ -72,7 +72,7 @@ function EditorPage() {
   }, [timeUp, isRunning, language, runCode])
 
   return (
-    <div style={{ padding: 20, minHeight: "100vh", background: theme === "dark" ? "#121212" : "#f5f5f5", color: theme === "dark" ? "#ffffff" : "#000000", overflow: "hidden" }}>
+    <div style={{ padding: "14px", minHeight: "100vh", background: theme === "dark" ? "#121212" : "#f5f5f5", color: theme === "dark" ? "#ffffff" : "#000000", overflowX: "hidden" }}>
 
       {/*  navbar  */}
       <div
@@ -98,10 +98,10 @@ function EditorPage() {
           </button>
 
           <Modal isOpen={qtn} onRequestClose={() => setQtn(false)} style={{
-            overlay: { backgroundColor: "rgba(0,0,0,0.5)" },
+            overlay: { backgroundColor: "rgba(0,0,0,0.5)", zIndex: 40 },
             content: {
-              maxWidth: "500px", maxHeight: "420px", margin: "auto", borderRadius: "8px",
-              padding: "20px", background: theme === "dark" ? "#1e1e1e" : "#fff", color: theme === "dark" ? "#fff" : "#000"
+              inset: "16px", maxWidth: "500px", maxHeight: "calc(100vh - 32px)", margin: "auto", borderRadius: "8px",
+              padding: "16px", overflowY: "auto", background: theme === "dark" ? "#1e1e1e" : "#fff", color: theme === "dark" ? "#fff" : "#000"
             }
           }} ariaHideApp={false}><h2>📚 Practice Problems</h2>
             <QuestionsLibrary />
@@ -138,7 +138,7 @@ function EditorPage() {
             {theme === "dark" ? "Light" : "Dark"}
           </button>
 
-          <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
             <TaskTimer data-tooltip-id="runTip" data-tooltip-content="Timer" data-tooltip-place="bottom" onTimeUp={setTimeUp} theme={theme} />
             <LanguageSelector data-tooltip-id="runTip" data-tooltip-content="Languages" data-tooltip-place="left" language={language} onChange={(lang) => {
               setLanguage(lang)
@@ -156,7 +156,7 @@ function EditorPage() {
           setTaskCompleted(false)
         }} language={language} autoSuggest={autoSuggest} theme={theme} />
 
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "10px", width: "100%", }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", justifyContent: "space-between", alignItems: "center", marginTop: "10px", width: "100%" }}>
 
         <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
           {!timeUp && taskCompleted && (
@@ -183,8 +183,8 @@ function EditorPage() {
       <OutputPanel output={output} theme={theme} />
 
       <div style={{
-        position: "fixed", bottom: "12px", right: "40px", fontSize: "12px",
-        opacity: 0.5, color: theme === "dark" ? "#ffffff" : "#2886c9ff"
+        marginTop: "12px", textAlign: "right", fontSize: "12px",
+        opacity: 0.6, color: theme === "dark" ? "#ffffff" : "#2886c9ff"
       }}>
         <a href="https://www.linkedin.com/in/harikrishnan-g-1315721b7/" style={{ color: "inherit", textDecoration: "none" }}>
           ~ Developed By HARIKRISHNAN_G

@@ -31,25 +31,27 @@ function CodeEditor({ code, setCode, language = "javascript", autoSuggest = true
   }, [errorLine, language]);
 
   return (
-    <Editor
-      key={language}
-      height="50vh"
-      language={language}
-      theme={theme === "dark" ? "vs-dark" : "light"}
-      value={code}
-      onMount={(editor, monaco) => {
-        editorRef.current = editor;
-        monacoRef.current = monaco;
-      }}
-      onChange={(value) => setCode(value || "")}
-      options={{
-        suggestOnTriggerCharacters: autoSuggest,
-        quickSuggestions: autoSuggest ? { other: true, comments: false, strings: true } : false,
-        parameterHints: {
-          enabled: autoSuggest
-        }
-      }}
-    />
+    <div className="editor-container">
+      <Editor
+        key={language}
+        height="100%"
+        language={language}
+        theme={theme === "dark" ? "vs-dark" : "light"}
+        value={code}
+        onMount={(editor, monaco) => {
+          editorRef.current = editor;
+          monacoRef.current = monaco;
+        }}
+        onChange={(value) => setCode(value || "")}
+        options={{
+          suggestOnTriggerCharacters: autoSuggest,
+          quickSuggestions: autoSuggest ? { other: true, comments: false, strings: true } : false,
+          parameterHints: {
+            enabled: autoSuggest
+          }
+        }}
+      />
+    </div>
   );
 }
 
