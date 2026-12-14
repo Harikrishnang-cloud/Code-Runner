@@ -1,0 +1,27 @@
+# Code Runner
+
+> Online compiler and multi-language code execution platform for coding practice, technical interview preparation, and college programming assignments.
+
+- Official Website: https://coderunner.online/
+- Category: Online Code Execution Platform / Browser IDE
+- Target Audience: B.Tech, BCA, MCA students, college learners, coding interview candidates, and software developers.
+
+## Supported Programming Languages
+- JavaScript
+- TypeScript
+- Python
+- C
+- C++
+- PHP
+- Go
+- Dart
+
+## Core Features
+- Browser-based Monaco Editor with syntax highlighting and toggleable autocomplete suggestions.
+- Countdown Task Timer (1 min to 1 hour) for timed coding assessments and interview practice.
+- Built-in Practice Problem Library organized by Easy, Medium, and Hard difficulty levels with local progress tracking.
+- Dark and Light editor themes.
+- Keyboard shortcut execution (`Ctrl+Enter` / `Cmd+Enter`) and instant output/error feedback.
+
+## Public Pages
+- [Home & Online Code Editor](https://coderunner.online/): Interactive multi-language compiler, practice library, and FAQ.

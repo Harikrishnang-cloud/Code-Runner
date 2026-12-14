@@ -1,15 +1,17 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import Modal from "react-modal";
-import CodeEditor from "../components/CodeEditor/CodeEditor";
 import RunButton from "../components/RunButton/RunButton";
 import OutputPanel from "../components/OutputPanel/outputPanel";
 import LanguageSelector from "../components/LanguageSelector/languageList";
 import TaskTimer from "../components/TaskTimer/TaskTimer";
-import QuestionsLibrary from "../components/QuestionsLibrary/QuestionsLibrary";
 import { useCodeRunner } from "../hooks/useCodeRunner";
 import { toast } from "react-toastify";
 import { Tooltip } from 'react-tooltip';
 import 'react-tooltip/dist/react-tooltip.css';
+
+const CodeEditor = lazy(() => import("../components/CodeEditor/CodeEditor"));
+const QuestionsLibrary = lazy(() => import("../components/QuestionsLibrary/QuestionsLibrary"));
+const AboutSection = lazy(() => import("../components/AboutSection/AboutSection"));
 
 
 function EditorPage() {
@@ -75,14 +77,14 @@ function EditorPage() {
     <div style={{ padding: "14px", minHeight: "100vh", background: theme === "dark" ? "#121212" : "#f5f5f5", color: theme === "dark" ? "#ffffff" : "#000000", overflowX: "hidden" }}>
 
       {/*  navbar  */}
-      <div
+      <header
         style={{
           display: "flex", flexWrap: "wrap", gap: "10px",
           justifyContent: "space-between", alignItems: "center", marginBottom: 10
         }}>
         {/* logo */}
         <div>
-          <h2 style={{ margin: 0 }}>🧑‍💻 Code Runner</h2>
+          <h1 style={{ margin: 0, fontSize: "22px" }}>🧑‍💻 Code Runner</h1>
           <p style={{ margin: 0, fontSize: "12px" }}>
             ❤️From a single idea to a running world of code📈
           </p>
@@ -104,7 +106,9 @@ function EditorPage() {
               padding: "16px", overflowY: "auto", background: theme === "dark" ? "#1e1e1e" : "#fff", color: theme === "dark" ? "#fff" : "#000"
             }
           }} ariaHideApp={false}><h2>📚 Practice Problems</h2>
-            <QuestionsLibrary />
+            <Suspense fallback={<p>Loading practice problems...</p>}>
+              <QuestionsLibrary />
+            </Suspense>
 
             <div style={{ textAlign: "center", marginTop: "15px" }}>
               <button
@@ -147,14 +151,16 @@ function EditorPage() {
 
           </div>
         </div>
-      </div>
+      </header>
 
-
-      <CodeEditor code={code}
-        setCode={(value) => {
-          setCode(value);
-          setTaskCompleted(false)
-        }} language={language} autoSuggest={autoSuggest} theme={theme} />
+      <main>
+        <Suspense fallback={<div className="editor-container" style={{ display: "grid", placeItems: "center", border: "1px solid #333" }}>Loading editor...</div>}>
+          <CodeEditor code={code}
+            setCode={(value) => {
+              setCode(value);
+              setTaskCompleted(false)
+            }} language={language} autoSuggest={autoSuggest} theme={theme} />
+        </Suspense>
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", justifyContent: "space-between", alignItems: "center", marginTop: "10px", width: "100%" }}>
 
@@ -182,14 +188,19 @@ function EditorPage() {
       <Tooltip id="runTip" />
       <OutputPanel output={output} theme={theme} />
 
-      <div style={{
+      <Suspense fallback={null}>
+        <AboutSection theme={theme} />
+      </Suspense>
+      </main>
+
+      <footer style={{
         marginTop: "12px", textAlign: "right", fontSize: "12px",
         opacity: 0.6, color: theme === "dark" ? "#ffffff" : "#2886c9ff"
       }}>
         <a href="https://www.linkedin.com/in/harikrishnan-g-1315721b7/" style={{ color: "inherit", textDecoration: "none" }}>
           ~ Developed By HARIKRISHNAN_G
         </a>
-      </div>
+      </footer>
     </div>
   );
 }

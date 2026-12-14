@@ -1,16 +1,154 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Code Runner — Online Compiler &amp; Multi-Language Code Execution Platform</title>
+    <meta
+      name="description"
+      content="Run code online in JavaScript, TypeScript, Python, C, C++, PHP, Go, and Dart. Code Runner is a browser-based online compiler built for coding practice, technical interview preparation, and college assignments."
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#121212" />
+    <meta name="author" content="Harikrishnan G" />
 
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/HK_image.jpg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>code-runner</title>
-</head>
+    <link rel="canonical" href="https://coderunner.online/" />
+    <link rel="icon" type="image/jpeg" href="/HK_image.jpg" />
 
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
-</body>
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Code Runner" />
+    <meta property="og:url" content="https://coderunner.online/" />
+    <meta
+      property="og:title"
+      content="Code Runner — Online Compiler &amp; Multi-Language Code Execution Platform"
+    />
+    <meta
+      property="og:description"
+      content="Write, test, and execute JavaScript, TypeScript, Python, C, C++, PHP, Go, and Dart directly in your browser with Monaco Editor, countdown timer, and practice problems."
+    />
+    <meta property="og:image" content="https://coderunner.online/HK_image.jpg" />
+    <meta property="og:image:alt" content="Code Runner online coding platform" />
+    <meta property="og:locale" content="en_US" />
 
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Code Runner — Online Compiler &amp; Multi-Language Code Execution Platform"
+    />
+    <meta
+      name="twitter:description"
+      content="Online compiler and coding practice workspace for B.Tech, BCA, MCA students, interview candidates, and developers."
+    />
+    <meta name="twitter:image" content="https://coderunner.online/HK_image.jpg" />
+
+    <!-- Structured Data: WebSite, WebApplication, Organization, FAQPage -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://coderunner.online/#organization",
+            "name": "Code Runner",
+            "url": "https://coderunner.online/",
+            "logo": "https://coderunner.online/HK_image.jpg"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://coderunner.online/#website",
+            "name": "Code Runner",
+            "url": "https://coderunner.online/",
+            "publisher": { "@id": "https://coderunner.online/#organization" },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://coderunner.online/#webapp",
+            "name": "Code Runner",
+            "url": "https://coderunner.online/",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web Browser",
+            "browserRequirements": "Requires JavaScript",
+            "description": "Browser-based online compiler and multi-language code execution platform supporting JavaScript, TypeScript, Python, C, C++, PHP, Go, and Dart with Monaco Editor, countdown timer, and practice problem library.",
+            "featureList": [
+              "Monaco Editor with syntax highlighting and toggleable autocomplete",
+              "Multi-language execution: JavaScript, TypeScript, Python, C, C++, PHP, Go, and Dart",
+              "Built-in Practice Problem Library (Easy, Medium, Hard)",
+              "Countdown Task Timer for timed coding interview practice",
+              "Dark and Light editor themes",
+              "Keyboard shortcut Ctrl+Enter / Cmd+Enter execution"
+            ],
+            "audience": {
+              "@type": "EducationalAudience",
+              "educationalRole": "student"
+            },
+            "publisher": { "@id": "https://coderunner.online/#organization" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://coderunner.online/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is an online compiler?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "An online compiler is a web-based tool that lets you write source code in a browser editor and compile or execute it on a remote server without installing local compilers, SDKs, or language runtimes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I run code online with Code Runner?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Select your programming language in Code Runner, write or paste your code into the Monaco Editor, and click Run or press Ctrl+Enter (Cmd+Enter on macOS) to execute it and view stdout or error details immediately."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which programming languages does Code Runner support?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Code Runner supports eight programming languages: JavaScript, TypeScript, Python, C, C++, PHP, Go, and Dart."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where can I practise coding for technical interviews?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You can practise directly in Code Runner using the built-in Practice Problem Library (categorized into Easy, Medium, and Hard problems) alongside the countdown Task Timer to simulate timed coding assessments."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can college students practise programming without installing a compiler?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "B.Tech, BCA, and MCA students can open Code Runner in any modern web browser, choose a language such as C, C++, Python, or JavaScript, and test college assignments or algorithm solutions without local setup."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is an online coding environment?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "An online coding environment combines a browser code editor (such as Monaco Editor with syntax highlighting and autocomplete) with backend execution and an output console so developers can write, run, and debug programs in one place."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
