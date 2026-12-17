@@ -79,14 +79,18 @@ function EditorPage() {
 
       {/*  navbar  */}
       <header
+        className="app-navbar"
         style={{
-          display: "flex", flexWrap: "wrap", gap: "10px",
-          justifyContent: "space-between", alignItems: "center", marginBottom: 10
-        }}>
+          background: theme === "dark" ? "#1a1a1a" : "#ffffff",
+          border: theme === "dark" ? "1px solid #2e2e2e" : "1px solid #dcdcdc"
+        }}
+      >
         {/* logo */}
         <div>
-          <span style={{ fontWeight: "bold", fontSize: "20px", display: "block" }}>🧑‍💻 Code Runner</span>
-          <p style={{ margin: 0, fontSize: "12px" }}>
+          <span style={{ fontWeight: 700, fontSize: "19px", display: "block", letterSpacing: "-0.01em" }}>
+            🧑‍💻 Code Runner
+          </span>
+          <p style={{ margin: "2px 0 0", fontSize: "12px", opacity: 0.85 }}>
             ❤️From a single idea to a running world of code📈 ·{" "}
             <a href="#faq" style={{ color: "inherit", textDecoration: "underline" }}>
               FAQ
@@ -94,13 +98,13 @@ function EditorPage() {
           </p>
         </div>
 
-
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
-          {/* <div style={{marginTop:"10px", border:"1px solid #333", padding:"10px",borderRadius:"8px", maxWidth:"500px"}}>
-          <QuestionsLibrary/>
-        </div> */}
-          <button onClick={() => setQtn(true)} style={{ padding: "3px 7px", borderRadius: "6px", background: "#1976D2", color: "#fff", cursor: "pointer", transition: "0.92s" }}>
-            📚Library
+        <div className="nav-controls">
+          <button
+            onClick={() => setQtn(true)}
+            className="nav-btn"
+            style={{ background: "#1976D2", color: "#fff", border: "1px solid #1565C0" }}
+          >
+            📚 Library
           </button>
 
           <Modal isOpen={qtn} onRequestClose={() => setQtn(false)} style={{
@@ -132,35 +136,65 @@ function EditorPage() {
 
           </Modal>
 
-
-          <button onClick={() => setautoSuggest(prev => !prev)}
-            style={{ padding: "4px 8px", borderRadius: "6px", cursor: "pointer", border: "1px solid #555", background: autoSuggest ? "#2e7d32" : "#444", color: "#fff", transition: "all 0.95s ease" }}>
+          <button
+            onClick={() => setautoSuggest(prev => !prev)}
+            className="nav-btn"
+            style={{
+              border: autoSuggest ? "1px solid #2e7d32" : "1px solid #555",
+              background: autoSuggest ? "#2e7d32" : "#444",
+              color: "#fff"
+            }}
+          >
             {autoSuggest ? "Suggestions ON" : "Suggestions OFF"}
           </button>
 
-          <button data-tooltip-id="runTip" data-tooltip-content="Dark/Light" data-tooltip-place="bottom" onClick={() => setTheme(prev => (prev === "dark" ? "light" : "dark"))}
+          <button
+            data-tooltip-id="runTip"
+            data-tooltip-content="Dark/Light"
+            data-tooltip-place="bottom"
+            onClick={() => setTheme(prev => (prev === "dark" ? "light" : "dark"))}
+            className="nav-btn"
             style={{
-              padding: "6px 12px", borderRadius: "6px", cursor: "pointer", border: theme === "dark" ? "1px solid #555" : "1px solid #ccc",
-              background: theme === "dark" ? "#1e1e1e" : "#ffffff", color: theme === "dark" ? "#ffffff" : "#000000", transition: "all 0.95s ease",
-            }}>
-            {theme === "dark" ? "Light" : "Dark"}
+              border: theme === "dark" ? "1px solid #555" : "1px solid #ccc",
+              background: theme === "dark" ? "#252525" : "#f8f9fa",
+              color: theme === "dark" ? "#ffffff" : "#000000"
+            }}
+          >
+            {theme === "dark" ? "☀ Light" : "🌙 Dark"}
           </button>
 
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
+          <span className="nav-divider" aria-hidden="true" />
+
+          <div className="nav-controls">
             <TaskTimer data-tooltip-id="runTip" data-tooltip-content="Timer" data-tooltip-place="bottom" onTimeUp={setTimeUp} theme={theme} />
             <LanguageSelector data-tooltip-id="runTip" data-tooltip-content="Languages" data-tooltip-place="left" language={language} onChange={(lang) => {
               setLanguage(lang)
               setCode(Default_Languages[lang] || "")
             }} theme={theme} />
-
           </div>
         </div>
       </header>
 
       <main id="editor">
-        <h1 style={{ margin: "0 0 8px", fontSize: "16px", fontWeight: 600, opacity: 0.9 }}>
-          Free Online Compiler to Write and Run Code
-        </h1>
+        <div className="heading-notice-row">
+          <h1 style={{ margin: 0, fontSize: "16px", fontWeight: 600, opacity: 0.9 }}>
+            Free Online Compiler to Write and Run Code
+          </h1>
+          <div
+            role="status"
+            aria-label="Platform development notice"
+            className="notice-marquee-wrap"
+            style={{
+              background: theme === "dark" ? "rgba(251, 191, 36, 0.12)" : "rgba(217, 119, 6, 0.1)",
+              border: theme === "dark" ? "1px solid rgba(251, 191, 36, 0.35)" : "0.5px solid rgba(217, 119, 6, 0.35)",
+              color: theme === "dark" ? "#fde68a" : "#92400e"
+            }}
+          >
+            <span className="notice-marquee-track">
+              Our platform is currently under active development : some languages are temporarily unavailable for now. Thank you for your patience!
+            </span>
+          </div>
+        </div>
         <Suspense fallback={<div className="editor-container" style={{ display: "grid", placeItems: "center", border: "1px solid #333" }}>Loading editor...</div>}>
           <CodeEditor code={code}
             setCode={(value) => {

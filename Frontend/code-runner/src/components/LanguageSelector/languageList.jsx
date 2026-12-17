@@ -15,13 +15,11 @@ function LanguageSelector({ language, onChange, theme, ...props }) {
       onChange={handleChange}
 
       {...props}
+      className="nav-select"
       style={{
-        background: theme === "dark" ? "#1e1e1e" : "#ffffff",
+        background: theme === "dark" ? "#252525" : "#f8f9fa",
         color: theme === "dark" ? "#ffffff" : "#000000",
-        border: theme === "dark" ? "1px solid #555" : "1px solid #ccc",
-        padding: "4px 8px",
-        borderRadius: "4px",
-        cursor: "pointer"
+        border: theme === "dark" ? "1px solid #555" : "1px solid #ccc"
       }}>
 
       <option value="javascript">JavaScript</option>
