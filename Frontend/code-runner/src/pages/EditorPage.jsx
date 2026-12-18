@@ -185,8 +185,6 @@ function EditorPage() {
             aria-label="Platform development notice"
             className="notice-marquee-wrap"
             style={{
-              background: theme === "dark" ? "rgba(251, 191, 36, 0.12)" : "rgba(217, 119, 6, 0.1)",
-              border: theme === "dark" ? "1px solid rgba(251, 191, 36, 0.35)" : "0.5px solid rgba(217, 119, 6, 0.35)",
               color: theme === "dark" ? "#fde68a" : "#92400e"
             }}
           >
